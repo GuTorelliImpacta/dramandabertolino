@@ -54,31 +54,52 @@ export const fmtTime = (t) => {
   return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`;
 };
 
+// Texto provisório, a validar com a Dra. `who`, `how` e `after` alimentam o painel de cada tratamento.
 export const treatments = [
   {
     id: 'consulta',
     title: 'Consulta e limpeza',
+    subject: 'consulta e limpeza',
     text: 'Avaliação da boca inteira, limpeza e orientação de higiene. É por aqui que o plano de tratamento começa.',
+    who: 'Quem não vai ao dentista há algum tempo, sente um incômodo ou quer começar um plano de tratamento.',
+    how: 'Exame da boca inteira, limpeza e orientação de higiene.',
+    after: 'A Dra. explica o que encontrou e propõe os próximos passos.',
   },
   {
     id: 'restauracoes',
     title: 'Restaurações',
+    subject: 'restaurações',
     text: 'Tratamento de cárie e de dentes quebrados ou desgastados, com restauração na cor do dente.',
+    who: 'Quem tem cárie ou um dente quebrado, lascado ou desgastado.',
+    how: 'A parte afetada é removida e o dente é restaurado na cor dele.',
+    after: 'A Dra. orienta como manter o dente restaurado.',
   },
   {
     id: 'clareamento',
     title: 'Clareamento dental',
+    subject: 'clareamento dental',
     text: 'Clareia os dentes depois de avaliar as gengivas e o estado de cada dente. A técnica é escolhida na consulta.',
+    who: 'Quem quer dentes mais claros e não tem cárie nem inflamação na gengiva.',
+    how: 'Avaliação das gengivas e do estado de cada dente; a técnica é escolhida na consulta.',
+    after: 'Pode haver sensibilidade passageira; a Dra. explica como lidar com ela.',
   },
   {
     id: 'aparelho',
     title: 'Aparelho invisível',
+    subject: 'aparelho invisível',
     text: 'Alinhadores transparentes para alinhar os dentes, com a SouSmile. O plano sai depois da avaliação e do escaneamento dos dentes.',
+    who: 'Quem quer alinhar os dentes com alinhadores transparentes, quando o caso permite.',
+    how: 'Avaliação, escaneamento dos dentes e plano com a SouSmile. Os alinhadores são trocados em sequência.',
+    after: 'Retornos periódicos para ajuste e, no fim, a contenção para manter os dentes no lugar.',
   },
   {
     id: 'harmonizacao',
     title: 'Harmonização facial',
+    subject: 'harmonização facial',
     text: 'Procedimentos estéticos do rosto, indicados depois de uma avaliação da face e dos dentes. Sem avaliação, não há procedimento.',
+    who: 'Quem busca ajustes estéticos no rosto.',
+    how: 'Avaliação da face e dos dentes antes de qualquer procedimento.',
+    after: 'A indicação e o acompanhamento ficam com a Dra.',
     hof: true,
   },
 ];

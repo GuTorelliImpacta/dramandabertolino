@@ -62,3 +62,15 @@ Veredito: publicar como proposta. Achados e correções feitas:
 5. Prévia da mensagem "sobre consulta e limpeza" e "...." duplo: frase reescrita ("assunto: …") e placeholder "(seu nome)".
 Pendências de conteúdo (não resolvíveis no código): ver `README.md` e PRD seção 3.
 Não verificado: mapa incorporado (a rede da sessão bloqueia o Google; conferir no link publicado), Lighthouse (medir no link publicado).
+
+## Rodada 3: fugir do padrão de quadrados (2026-12-03)
+Pedido do usuário: o site repetia uma só estrutura (quadros), e ele quer interações variadas e criatividade pelo site todo, mantendo layout, paleta e tema. Referências relidas: clinicaviotto.com.br, trivanni.com.br, drabeatriziza.com (faixas de cor, índices tipográficos, passo a passo guiado, accordion de perguntas).
+Skill: impeccable 3.3, 5 e 6 (`critique`, `bolder`), com ritmo de scroll de estúdio; tasteskill 5 (serviço: passos só quando a ordem informa, FAQ `<details>` com a primeira aberta) e regra da casa 5; motionsites 2 e 7 (um momento de destaque, o segundo amarrado ao significado) e 10 (rAF passivo, fallback).
+Regra de design nova: o quadro é só para objetos (retrato, mapa, montador, detalhe do tratamento); o resto vai solto na parede ou em faixa de cor.
+- [x] **T18 Tratamentos como índice.** Lista tipográfica com dente na linha ativa e painel de detalhe; accordion no celular; setas, Home e End; `[data-pick]` preenche o assunto do montador e atualiza a prévia.
+- [x] **T19 Primeira consulta em faixa framboesa com trilha.** Frase em branco que acende por palavra; fio que enche com a rolagem; dente marcador; sem JS ou reduced motion tudo visível.
+- [x] **T20 A dentista em faixa lilás.** Texto aberto, retrato em quadro, "Como a Dra. decide" em três colunas separadas por filete.
+- [x] **T21 Perguntas em accordion nativo** (`<details name="faq">`, primeira aberta, FAQPage mantido).
+- [x] **T22 Horários abertos.** Tabela sem moldura, linha de hoje em framboesa, endereço solto; mapa e montador seguem em quadro por serem objetos.
+- Testes: lint ok (914 palavras); QA 44/44 (a checagem da frase sem JS passou a esperar branco, porque a frase agora está sobre a faixa framboesa); teclado do índice, `data-pick` e accordion de perguntas verificados em script; screenshots em 390 e 1440 revisados. Sem scroll lateral.
+- Não verificado: Lighthouse e mapa (rede da sessão); `/impeccable critique` formal por revisor independente (subagente não aberto sem pedido do usuário; a revisão foi feita por mim nos screenshots).

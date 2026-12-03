@@ -118,25 +118,90 @@
     map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* ---- momento de destaque: palavras acendem com a rolagem ---- */
+  /* ---- momento de destaque: palavras acendem e o dente percorre o fio, com a rolagem ---- */
   const statement = $('[data-reveal]');
+  const path = $('[data-path]');
   if (statement && !reduce) {
     const words = $$('.w', statement);
+    const steps = path ? $$('.path__step', path) : [];
     root.classList.add('reveal-on');
     let ticking = false;
     const update = () => {
       ticking = false;
-      const r = statement.getBoundingClientRect();
       const vh = window.innerHeight;
+      const r = statement.getBoundingClientRect();
       const center = r.top + r.height / 2;
       const p = Math.min(1, Math.max(0, (0.95 * vh - center) / (0.5 * vh)));
       const lit = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle('on', i < lit));
+      if (path) {
+        const pr = path.getBoundingClientRect();
+        const marker = 0.62 * vh;
+        const q = Math.min(1, Math.max(0, (marker - pr.top) / pr.height));
+        path.style.setProperty('--p', q.toFixed(4));
+        steps.forEach((li) => li.classList.toggle('on', li.getBoundingClientRect().top + 14 < marker));
+      }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     update();
+  }
+
+  /* ---- tratamentos: índice que abre um painel por vez (sem JS, tudo fica aberto) ---- */
+  const tx = $('[data-tx]');
+  if (tx) {
+    const items = $$('.tx__item', tx);
+    const tooth = '<svg class="tooth tx__tooth" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#tooth"/></svg>';
+    const btns = items.map((item) => {
+      const head = $('.tx__head', item);
+      const name = $('.tx__name', head);
+      const panel = $('.tx__panel', item);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tx__btn';
+      btn.id = `${panel.id}-btn`;
+      btn.setAttribute('aria-controls', panel.id);
+      btn.insertAdjacentHTML('afterbegin', tooth);
+      btn.appendChild(name);
+      head.appendChild(btn);
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-labelledby', btn.id);
+      return btn;
+    });
+    const open = (idx, focus) => {
+      btns.forEach((b, i) => {
+        const on = i === idx;
+        b.setAttribute('aria-expanded', String(on));
+        $('#' + b.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) btns[idx].focus();
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        const isOpen = b.getAttribute('aria-expanded') === 'true';
+        // em telas largas sempre há um painel aberto; no celular o toque no aberto recolhe
+        if (isOpen && window.matchMedia('(max-width: 959px)').matches) {
+          b.setAttribute('aria-expanded', 'false');
+          $('#' + b.getAttribute('aria-controls')).hidden = true;
+        } else if (!isOpen) open(i);
+      });
+      b.addEventListener('keydown', (e) => {
+        const k = { ArrowDown: 1, ArrowUp: -1, Home: 'first', End: 'last' }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        const next = k === 'first' ? 0 : k === 'last' ? btns.length - 1 : (i + k + btns.length) % btns.length;
+        btns[next].focus();
+        if (window.matchMedia('(min-width: 960px)').matches) open(next);
+      });
+    });
+    open(0);
+    $$('[data-pick]', tx).forEach((a) => a.addEventListener('click', () => {
+      const sel = $('#f-assunto');
+      if (!sel) return;
+      sel.value = a.dataset.pick;
+      sel.dispatchEvent(new Event('input', { bubbles: true }));
+    }));
   }
 
   /* ---- montador de mensagem do WhatsApp ---- */

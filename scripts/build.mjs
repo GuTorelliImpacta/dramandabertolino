@@ -116,15 +116,21 @@ const picture = (name, widths, sizes, alt, w, h, attrs = '') => {
 
 const statementWords = firstVisit.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 
-const treatmentCards = items
-  .map((t, i) => {
-    const cls = ['a', 'b', 'c', 'd', 'e'][i];
-    const tone = t.id === 'aparelho' ? ' frame--framboesa' : '';
-    return `<article class="frame hang__${cls}${tone}">
-          <h3>${esc(t.title)}</h3>
-          <p>${esc(t.text)}</p>
-        </article>`;
-  })
+const treatmentItems = items
+  .map((t) => `<div class="tx__item">
+          <h3 class="tx__head"><span class="tx__name">${esc(t.title)}</span></h3>
+          <div class="tx__panel" id="tx-${t.id}">
+            <div class="frame tx__card">
+              <p class="tx__lead">${esc(t.text)}</p>
+              <dl class="tx__dl">
+                <div><dt>Para quem</dt><dd>${esc(t.who)}</dd></div>
+                <div><dt>Como é</dt><dd>${esc(t.how)}</dd></div>
+                <div><dt>Depois</dt><dd>${esc(t.after)}</dd></div>
+              </dl>
+              <a class="link" href="#agendar" data-pick="${esc(t.subject)}">Escolher este assunto no agendamento</a>
+            </div>
+          </div>
+        </div>`)
   .join('\n        ');
 
 const creditoCro = site.cro ? ` · ${esc(site.cro)}` : '';
@@ -145,11 +151,14 @@ const approach = doctor.approach
   .join('\n          ');
 
 const stepItems = steps
-  .map((x, i) => `<li class="frame steps__${i + 1}"><span class="steps__n" aria-hidden="true">${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`)
-  .join('\n        ');
+  .map((x) => `<li class="path__step"><span class="path__dot" aria-hidden="true"></span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`)
+  .join('\n          ');
 
 const faqItems = faq
-  .map((x) => `<article class="frame faq__item"><h3>${esc(x.q)}</h3><p>${esc(x.a)}</p></article>`)
+  .map((x, i) => `<details class="qa" name="faq"${i === 0 ? ' open' : ''}>
+          <summary><h3>${esc(x.q)}</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+          <p>${esc(x.a)}</p>
+        </details>`)
   .join('\n        ');
 const faqLd = {
   '@context': 'https://schema.org',
@@ -215,52 +224,57 @@ ${header(true)}
     <div class="wrap">
       <header class="section__head">
         <h2 id="tratamentos-h">Tratamentos</h2>
-        <p>${countWord} frentes de atendimento no consultório da Vila Albertina.</p>
+        <p>${countWord} frentes de atendimento no consultório da Vila Albertina. Escolha uma para ver para quem é e como funciona.</p>
       </header>
-      <div class="hang hang--${items.length}">
-        ${treatmentCards}
+      <div class="tx" data-tx>
+        ${treatmentItems}
       </div>
     </div>
   </section>
 
-  <section class="section section--statement" id="primeira-consulta" aria-labelledby="pc-h">
+  <section class="band band--framboesa" id="primeira-consulta" aria-labelledby="pc-h">
     <div class="wrap">
       <h2 id="pc-h">Primeira consulta</h2>
-      <div class="frame frame--big">
-        <p class="statement" data-reveal>${statementWords}</p>
+      <p class="statement" data-reveal>${statementWords}</p>
+      <div class="path" data-path>
+        <span class="path__rail" aria-hidden="true"><span class="path__fill"></span>${tooth('path__tooth')}</span>
+        <ol>
+          ${stepItems}
+        </ol>
       </div>
-      <ol class="steps">
-        ${stepItems}
-      </ol>
     </div>
   </section>
 
-  <section class="section" id="dentista" aria-labelledby="dentista-h">
-    <div class="wrap about">
-      <div class="frame frame--lilac about__text">
-        <h2 id="dentista-h">${esc(site.name)}</h2>
-        <p class="about__lead">${esc(hof ? doctor.lead : doctor.leadNoHof)}</p>
-        ${historia}
-        ${ficha}
-        <h3 class="about__sub">Como a Dra. decide o tratamento</h3>
+  <section class="band band--lilac" id="dentista" aria-labelledby="dentista-h">
+    <div class="wrap">
+      <div class="about">
+        <div class="about__text">
+          <h2 id="dentista-h">${esc(site.name)}</h2>
+          <p class="about__lead">${esc(hof ? doctor.lead : doctor.leadNoHof)}</p>
+          ${historia}
+          ${ficha}
+        </div>
+        <figure class="frame frame--mat about__photo">
+          ${picture('retrato', [200], '200px', `Retrato da ${site.name}, de jaleco rosa, sorrindo.`, 200, 200, 'loading="lazy" decoding="async"')}
+        </figure>
+      </div>
+      <div class="decide">
+        <h3 class="decide__title">Como a Dra. decide o tratamento</h3>
         <ul class="approach">
           ${approach}
         </ul>
         <a class="link" href="${mapsLink}" target="_blank" rel="noopener">Ver as ${site.rating.count} avaliações no Google, nota ${site.rating.score}</a>
       </div>
-      <figure class="frame frame--mat about__photo">
-        ${picture('retrato', [200], '200px', `Retrato da ${site.name}, de jaleco rosa, sorrindo.`, 200, 200, 'loading="lazy" decoding="async"')}
-      </figure>
     </div>
   </section>
 
   <section class="section" id="perguntas" aria-labelledby="perguntas-h">
-    <div class="wrap">
-      <header class="section__head">
+    <div class="wrap faq">
+      <header class="faq__head">
         <h2 id="perguntas-h">Perguntas frequentes</h2>
         <p>Dúvidas comuns sobre aparelho, clareamento e agendamento.</p>
       </header>
-      <div class="faq">
+      <div class="faq__list">
         ${faqItems}
       </div>
     </div>
@@ -269,7 +283,7 @@ ${header(true)}
   <section class="section" id="horarios" aria-labelledby="horarios-h">
     <div class="wrap visit">
       <h2 id="horarios-h" class="visit__title">Horários e como chegar</h2>
-      <div class="frame frame--framboesa hours">
+      <div class="hours">
         <p class="hours__status" data-status aria-live="polite">Atendimento de segunda a sábado.</p>
         <table>
           <caption class="sr-only">Horários de atendimento por dia da semana</caption>
@@ -277,17 +291,17 @@ ${header(true)}
             ${hoursRows}
           </tbody>
         </table>
+        <div class="place">
+          <h3>Endereço</h3>
+          <address>
+            <a href="${mapsLink}" target="_blank" rel="noopener">${esc(a.street)}, ${esc(a.complement)}<br>${esc(a.district)} · ${esc(a.city)}, ${esc(a.uf)} · <span class="nowrap">${esc(a.zip)}</span></a>
+          </address>
+          <p><a href="tel:${site.phoneTel}">${esc(site.phone)}</a></p>
+          <a class="link" href="${mapsRoute}" target="_blank" rel="noopener">Traçar rota</a>
+        </div>
       </div>
       <div class="frame frame--mat map">
         <iframe src="${mapsEmbed}" title="Mapa do Google com o consultório da ${esc(site.name)}, ${esc(a.street)}, ${esc(a.district)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-      <div class="frame place">
-        <h3>Endereço</h3>
-        <address>
-          <a href="${mapsLink}" target="_blank" rel="noopener">${esc(a.street)}, ${esc(a.complement)}<br>${esc(a.district)} · ${esc(a.city)}, ${esc(a.uf)} · ${esc(a.zip)}</a>
-        </address>
-        <p><a href="tel:${site.phoneTel}">${esc(site.phone)}</a></p>
-        <a class="link" href="${mapsRoute}" target="_blank" rel="noopener">Traçar rota</a>
       </div>
       <div class="frame builder" id="agendar">
         <h3>Agendar consulta</h3>

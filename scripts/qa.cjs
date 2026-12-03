@@ -92,7 +92,7 @@ const ignorable = (u) => /google\.com|gstatic/.test(u);
     check('sem JS: H1 visível', r.h1 === 'none');
     check('sem JS: 7 dias de horário na tabela', r.rows === 7);
     check('sem JS: formulário oculto e link do WhatsApp visível', !r.formVisible && r.altCta);
-    check('sem JS: frase da primeira consulta em tinta cheia', r.stmt === 'rgb(43, 36, 40)', r.stmt);
+    check('sem JS: frase da primeira consulta em branco pleno sobre a faixa framboesa', r.stmt === 'rgb(255, 255, 255)', r.stmt);
     await ctx.close();
   }
 
