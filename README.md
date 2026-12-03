@@ -25,7 +25,7 @@ Tudo que muda mora em `src/content.mjs`: contato, horários, tratamentos, texto 
 Fotos: substitua os arquivos em `docs/prd/assets/` (ideal ≥ 1600 px) e rode `npm run assets`; ajuste `width`/`height` em `scripts/build.mjs`.
 
 ## Publicar
-Vercel, projeto estático: `buildCommand: node scripts/build.mjs`, `outputDirectory: dist` (já no `vercel.json`, com CSP, HSTS e demais cabeçalhos). Antes de apontar o domínio da Dra.: (1) remova o bloco `<details class="proposta">` do rodapé (em `scripts/build.mjs`); (2) remova o cabeçalho `X-Robots-Tag: noindex, nofollow` do `vercel.json` (a prévia está bloqueada para buscadores até o conteúdo ser validado); (3) ajuste `site.url`; (4) preencha `site.cro`.
+Vercel, projeto estático: `buildCommand: node scripts/build.mjs`, `outputDirectory: dist` (já no `vercel.json`, com CSP, HSTS e demais cabeçalhos). O bloco "Sobre esta proposta" e o cabeçalho `X-Robots-Tag: noindex` já foram removidos: o site pode ser indexado. Ao apontar o domínio da Dra.: (1) ajuste `site.url` (ou `SITE_URL` no build); (2) preencha `site.cro`.
 
 ## Pendências com a Dra.
 Número do CRO-SP · logo em vetor · fotos do consultório e retrato em alta resolução · lista real de tratamentos · convênios, formas de pagamento e duração da consulta (para um FAQ) · prints de avaliações do Google · confirmação da parceria SouSmile · validação jurídica da harmonização facial com o CRO-SP.

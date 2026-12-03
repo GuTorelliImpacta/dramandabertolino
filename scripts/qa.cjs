@@ -224,7 +224,7 @@ const ignorable = (u) => /google\.com|gstatic/.test(u);
       const bad = [];
       document.querySelectorAll('body *').forEach((el) => {
         if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return;
-        if (el.closest('details:not([open]) .proposta__body, .sr-only, [hidden]')) return;
+        if (el.closest('details:not([open]) > :not(summary), .sr-only, [hidden]')) return;
         const cs = getComputedStyle(el);
         if (cs.visibility === 'hidden' || cs.display === 'none') return;
         const fg = parse(cs.color).c;

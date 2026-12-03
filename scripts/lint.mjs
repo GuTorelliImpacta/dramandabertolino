@@ -21,7 +21,7 @@ const banned = [
 ];
 for (const w of banned) if (lower.includes(w)) errors.push(`palavra proibida: "${w}"`);
 if (/\[[^\]]*\]/.test(text)) errors.push('colchetes no texto visível');
-if (/confirmar|preencher|ilustrativ/i.test(text.replace(/Sobre esta proposta[\s\S]*$/, ''))) errors.push('marcador de pendência fora do bloco "Sobre esta proposta"');
+if (/confirmar|preencher|ilustrativ/i.test(text)) errors.push('marcador de pendência no texto visível');
 const dashes = (text.match(/[—–]/g) || []).length;
 const excl = (text.match(/!/g) || []).length;
 if (dashes > 0) warn.push(`travessões: ${dashes}`);
@@ -31,7 +31,7 @@ if (title.length > 60) errors.push(`title com ${title.length} caracteres (máx. 
 if (description.length > 155) errors.push(`description com ${description.length} caracteres (máx. 155)`);
 if (description.length < 80) errors.push('description curta');
 
-const visible = text.replace(/Sobre esta proposta[\s\S]*$/, '');
+const visible = text;
 const count = (re) => (visible.match(re) || []).length;
 const rules = [
   ['nota 5,0 aparece uma vez', count(/5,0/g), 1],
@@ -44,7 +44,7 @@ const h1 = (html.match(/<h1[\s>]/g) || []).length;
 if (h1 !== 1) errors.push(`H1 na home: ${h1}`);
 if ((html.match(/<img(?![^>]*\balt=)/g) || []).length) errors.push('imagem sem alt');
 
-const words = text.replace(/Sobre esta proposta[\s\S]*$/, '').split(' ').length;
+const words = text.split(' ').length;
 console.log(`palavras visíveis na home: ${words}`);
 warn.forEach((w) => console.log('aviso:', w));
 if (errors.length) { errors.forEach((e) => console.error('erro:', e)); process.exit(1); }

@@ -142,15 +142,6 @@ const footer = `<footer class="site-footer">
     </ul>
     <p class="foot__legal">O conteúdo deste site tem caráter informativo e não substitui a avaliação de um cirurgião-dentista. Resultados variam de pessoa para pessoa.</p>
     <p class="foot__legal">Foto do consultório: Google. Retrato: Linktree da Dra.</p>
-    <details class="proposta">
-      <summary>Sobre esta proposta</summary>
-      <div class="proposta__body">
-        <p><strong>Confirmado em fontes públicas:</strong> nome, endereço, telefone e WhatsApp, horários de atendimento e a nota 5,0 com 14 avaliações (ficha do Google); perfis do Instagram e do Facebook e o link de aparelho invisível (Linktree).</p>
-        <p><strong>Texto provisório, a validar com a Dra.:</strong> lista de tratamentos, passo a passo da primeira consulta e o texto de apresentação.</p>
-        <p><strong>Substitutos:</strong> a foto do consultório é uma miniatura do Google e o retrato é a imagem do Linktree. A marca é tipográfica, sem logo enviado. O número do CRO-SP entra no rodapé quando a Dra. informar.</p>
-        <p>Este bloco sai antes de a página ir ao ar no domínio da Dra.</p>
-      </div>
-    </details>
   </div>
 </footer>`;
 

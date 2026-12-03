@@ -332,10 +332,6 @@ h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.022em; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; margin: 1rem 0 0; padding: 0; }
 .foot__links a { display: inline-block; padding: 10px 0; font-weight: 600; }
 .foot__legal { margin-top: 0.9rem; font-size: 0.8125rem; max-width: 52rem; }
-.proposta { margin-top: 1.5rem; font-size: 0.8125rem; color: var(--ink-soft); }
-.proposta summary { cursor: pointer; display: inline-block; padding: 12px 0; font-weight: 600; }
-.proposta__body { max-width: 52rem; padding: 4px 0 8px; }
-.proposta__body p { margin-top: 0.6rem; font-size: 0.875rem; }
 
 /* ---------- barra de ação do celular ---------- */
 .action-bar {
