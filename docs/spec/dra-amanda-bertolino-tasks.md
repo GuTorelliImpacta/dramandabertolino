@@ -42,7 +42,7 @@ Seção 8 (design) → T02, T03, T08 · seção 9 (arquitetura) → T05 · seç�
 - [x] **T11 Segurança e performance.** CSP sem `unsafe-inline`, sem terceiros além do mapa, imagens AVIF/WebP, fontes preloaded.
 - [x] **T12 QA e aceite.** `npm run qa` (44 checagens), `npm run lint`, revisão visual.
 - [x] **T13 DESIGN.md e README.**
-- [ ] **T14 Deploy público** (Vercel). Ver relatório final.
+- [x] **T14 Deploy público** (Vercel): https://dramandabertolino.vercel.app (projeto `dramandabertolino`, deploy de produção `READY`, proteção por SSO e senha desligadas). A resposta pela ferramenta da Vercel veio com HTTP 200, o HTML esperado e os cabeçalhos de segurança do `vercel.json`. Não foi possível abrir a URL anonimamente a partir da sessão (o proxy bloqueia `vercel.app`); conferir uma vez no celular.
 
 ## Revisão (passada separada, só PRD + screenshots)
 Veredito: publicar como proposta. Achados e correções feitas:
