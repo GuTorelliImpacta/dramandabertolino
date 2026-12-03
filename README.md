@@ -18,6 +18,7 @@ npm run qa         # Playwright: overflow, CTAs, status por horário simulado, m
 
 ## Editar o conteúdo
 Tudo que muda mora em `src/content.mjs`: contato, horários, tratamentos, texto da primeira consulta.
+- `doctor` (seção "A dentista"): `formacao`, `especializacoes`, `cursos`, `desde`, `historia`. Campo vazio não aparece; preencha com o que a Dra. responder em `docs/perguntas-para-a-dra.md`. `doctor.approach`, `steps` e `faq` são textos provisórios a validar com ela.
 - `site.cro`: número do CRO-SP (aparece no rodapé quando preenchido). **Pendente.**
 - `site.email`: e-mail no rodapé (vazio até a Dra. confirmar).
 - `site.showHof`: `false` remove harmonização facial do site inteiro (tratamento, opção do formulário, textos e metadados). Situação jurídica em disputa: ver PRD, seção 3.

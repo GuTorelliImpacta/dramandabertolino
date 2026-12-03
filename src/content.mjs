@@ -99,3 +99,63 @@ export const preferredDays = [
   { value: 'qualquer dia', label: 'Qualquer dia' },
   ...hours.filter((h) => h.open).map((h) => ({ value: h.label.toLowerCase(), label: h.label })),
 ];
+
+// Seção "A dentista". Só entra na página o que tiver valor: os campos null/[] ficam ocultos.
+// Preencha com os dados que a Dra. confirmar (ver docs/perguntas-para-a-dra.md). Nada aqui pode ser inventado.
+export const doctor = {
+  lead: 'Cirurgiã-dentista com atendimento em odontologia geral, aparelho invisível e harmonização facial no mesmo consultório.',
+  leadNoHof: 'Cirurgiã-dentista com atendimento em odontologia geral e aparelho invisível no mesmo consultório.',
+  formacao: null, // ex.: 'Odontologia, Universidade X (ano)'
+  especializacoes: [], // ex.: ['Ortodontia, Instituição Y']
+  cursos: [], // ex.: ['Alinhadores transparentes, SouSmile']
+  desde: null, // ex.: 2019 (ano em que começou a atender)
+  historia: null, // texto curto nas palavras dela: por que escolheu a odontologia, o que prioriza
+  // Como ela decide o tratamento. Texto provisório, a validar com a Dra.
+  approach: [
+    {
+      title: 'Dentes e rosto na mesma avaliação',
+      text: 'Clareamento, aparelho e harmonização partem do mesmo exame, para o plano considerar o sorriso inteiro.',
+      textNoHof: 'Clareamento e aparelho partem do mesmo exame, para o plano considerar o sorriso inteiro.',
+    },
+    {
+      title: 'Alinhador só quando o caso permite',
+      text: 'Nem todo caso se resolve com aparelho invisível. Quando não resolve, a Dra. explica o motivo e apresenta as alternativas.',
+    },
+    {
+      title: 'Saúde antes da estética',
+      text: 'Cáries e inflamação na gengiva entram no plano antes do clareamento ou de qualquer procedimento estético.',
+    },
+  ],
+};
+
+// Passo a passo da primeira consulta. Texto provisório, a validar com a Dra.
+export const steps = [
+  { title: 'Mensagem', text: 'Você escolhe o assunto e o melhor dia, e o WhatsApp abre com a mensagem pronta.' },
+  { title: 'Exame', text: 'Avaliação clínica da boca e, quando indicado, escaneamento dos dentes.' },
+  { title: 'Plano', text: 'A duração depende do caso e só é definida depois do exame. Etapas e retornos são explicados antes de começar.' },
+  { title: 'Acompanhamento', text: 'Aparelho e outros tratamentos pedem consultas periódicas para ajuste e para ver a evolução.' },
+];
+
+// Perguntas frequentes (respostas visíveis). Texto provisório, a validar com a Dra.
+export const faq = [
+  {
+    q: 'O aparelho invisível serve para qualquer caso?',
+    a: 'Não. A indicação depende da movimentação que os dentes precisam e é definida na avaliação. Quando o alinhador não resolve, a Dra. apresenta outras opções.',
+  },
+  {
+    q: 'Quanto tempo dura o tratamento com alinhadores?',
+    a: 'Depende do caso e da rotina de uso. A duração só é definida depois do exame e do escaneamento dos dentes.',
+  },
+  {
+    q: 'O que é a contenção?',
+    a: 'É a fase final, com um aparelho que mantém os dentes na posição nova. Sem ela, os dentes podem voltar a se mover.',
+  },
+  {
+    q: 'O clareamento causa sensibilidade?',
+    a: 'Pode causar sensibilidade passageira. Por isso o exame vem antes: a Dra. avalia dentes e gengivas e escolhe a técnica.',
+  },
+  {
+    q: 'Como marco uma consulta?',
+    a: 'Pelo WhatsApp, escolhendo o assunto e o melhor dia. O consultório atende de segunda a sábado.',
+  },
+];

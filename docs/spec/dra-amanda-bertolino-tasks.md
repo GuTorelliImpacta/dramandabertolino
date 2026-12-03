@@ -44,6 +44,15 @@ Seção 8 (design) → T02, T03, T08 · seção 9 (arquitetura) → T05 · seç�
 - [x] **T13 DESIGN.md e README.**
 - [x] **T14 Deploy público** (Vercel): https://dramandabertolino.vercel.app (projeto `dramandabertolino`, deploy de produção `READY`, proteção por SSO e senha desligadas). A resposta pela ferramenta da Vercel veio com HTTP 200, o HTML esperado e os cabeçalhos de segurança do `vercel.json`. Não foi possível abrir a URL anonimamente a partir da sessão (o proxy bloqueia `vercel.app`); conferir uma vez no celular.
 
+## Rodada 2: seção da dentista, passo a passo e perguntas (2026-12-03)
+Pedido do usuário: a seção "A dentista" estava genérica (escritório, nota) e o site precisa informar bem no primeiro contato. Referências lidas: clinicaviotto.com.br, trivanni.com.br (landing de alinhadores) e drabeatriziza.com.
+Padrões adotados, adaptados ao sistema "parede do consultório": CRO e dados da profissional em ficha (Beatriz, Viotto); processo em passos numerados (Viotto, Trivanni); FAQ com resposta visível e FAQPage no JSON-LD (Trivanni); critério de indicação explícito, "nem todo caso é de alinhador" (Trivanni); história na voz da dentista (Viotto, Beatriz).
+Descartados de propósito: depoimentos e avaliações citadas, "resultados garantidos", "referência", "tecnologia de ponta", licenciados, famosos, depoimentos com nome (regras do CFO e da tasteskill).
+- [x] **T15 Seção "A dentista" com ficha e critério de decisão.** Skill: tasteskill 2, 3, 4; impeccable 5. Sai a frase do escritório; nota 5,0 vira link. Campos de `doctor` ocultos até haver dado real.
+- [x] **T16 Passo a passo da primeira consulta** (`.steps`).
+- [x] **T17 Perguntas frequentes** (`.faq`, 5 respostas visíveis, FAQPage). Fora do menu: com 5 itens o cabeçalho quebrava em duas linhas entre 960 e 1100 px.
+- Teste: QA 44/44; checagem de imagens passou a rolar a página com `scroll-behavior: instant` (o CSS usa `smooth`).
+
 ## Revisão (passada separada, só PRD + screenshots)
 Veredito: publicar como proposta. Achados e correções feitas:
 1. Texto secundário ilegível nos quadros framboesa (especificidade de CSS): corrigido, QA de contraste cobre.

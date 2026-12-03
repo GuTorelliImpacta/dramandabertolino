@@ -27,17 +27,24 @@ const ignorable = (u) => /google\.com|gstatic/.test(u);
     page.on('response', (r) => r.status() >= 400 && !ignorable(r.url()) && errs.push(`${r.status()} ${r.url()}`));
     await page.goto(BASE + '/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1700);
+    // rola a página para disparar o carregamento das imagens lazy antes de contar as quebradas
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 80)); }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(300);
     const m = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth > window.innerWidth,
       h1: document.querySelectorAll('h1').length,
       noAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length,
-      broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).length,
+      broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => `${i.currentSrc || i.src}|${i.complete}|${i.naturalWidth}`),
     }));
     check(`${w}px sem scroll lateral`, !m.overflow);
     if (w === 390) {
       check('1 H1 por página', m.h1 === 1);
       check('imagens com alt', m.noAlt === 0);
-      check('imagens carregam', m.broken === 0);
+      check(`imagens carregam ${m.broken.join(' ; ')}`, m.broken.length === 0);
     }
     check(`${w}px console e rede sem erros`, errs.length === 0, errs.join(' | '));
     await page.screenshot({ path: `${OUT}/home-${w}.png`, fullPage: true });

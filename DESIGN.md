@@ -38,8 +38,8 @@ Entrada do hero (uma vez, à prova de falha, 1,1 s): H1 sobe linha a linha de m�
 Hover só em `(hover: hover) and (pointer: fine)`: botão escurece e sobe 1px (press .985), link desenha sublinhado da esquerda. Nunca: reveal por seção, parallax, vidro, tilt, carrossel.
 
 ## Componentes
-Botão (`.btn`, `--sm`), link (`.link`), quadro, hero em parede, `hang` (tratamentos), tabela de horários com linha de hoje, mapa incorporado, montador de mensagem do WhatsApp, barra de ação do celular, menu de tela cheia.
+Botão (`.btn`, `--sm`), link (`.link`), quadro, hero em parede, `hang` (tratamentos), passo a passo da primeira consulta (`.steps`: quatro quadros numerados e escalonados na parede, a ordem informa), ficha da dentista (`.ficha`: pares rótulo e valor, só renderiza o que tem dado), lista "como decide o tratamento" (`.approach`), perguntas frequentes (`.faq`: quadros com resposta visível, sem accordion), tabela de horários com linha de hoje, mapa incorporado, montador de mensagem do WhatsApp, barra de ação do celular, menu de tela cheia.
 Superfícies do navegador tematizadas: seleção, caret, scrollbar, `accent-color`, anel de foco framboesa 2px (branco sobre framboesa), números tabulares nos horários.
 
 ## Proibido neste cliente
-Azul-clínico, estetoscópio, sorriso de banco de imagem, cards iguais com ícone, faixa de números, eyebrow acima de título, numeração 01/02/03, texto em gradiente, vidro, emoji como ícone, bolha de WhatsApp junto da barra, reveal em toda seção, rosto de paciente, antes e depois, preço, selo "especialista".
+Azul-clínico, estetoscópio, sorriso de banco de imagem, cards iguais com ícone, faixa de números, eyebrow acima de título, numeração 01/02/03 em itens paralelos (exceção: o passo a passo da primeira consulta, onde a ordem informa), texto em gradiente, vidro, emoji como ícone, bolha de WhatsApp junto da barra, reveal em toda seção, rosto de paciente, antes e depois, preço, selo "especialista".

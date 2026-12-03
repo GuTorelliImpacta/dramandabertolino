@@ -269,7 +269,16 @@ h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.022em; }
 .about__text { grid-column: 1 / 8; }
 .about__text h2 { margin-bottom: 1rem; }
 .about__text p { font-size: 1.125rem; max-width: 36rem; }
-.about__cro { margin-top: 0.75rem; font-weight: 600; }
+.about__lead { font-size: 1.1875rem; }
+.about__story { margin-top: 1rem; }
+.ficha { margin: 1.5rem 0 0; display: grid; gap: 0.75rem; max-width: 36rem; }
+.ficha div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.25rem 1rem; padding-top: 0.75rem; border-top: 1px solid rgba(43, 36, 40, 0.28); }
+.ficha dt { font-size: 0.9375rem; font-weight: 600; color: #3d3239; }
+.ficha dd { margin: 0; font-size: 1.0625rem; color: var(--ink); }
+.about__text .about__sub { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); letter-spacing: -0.012em; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(43, 36, 40, 0.28); max-width: 36rem; }
+.approach { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 1.1rem; max-width: 36rem; }
+.approach h4 { font-family: var(--f-text); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; margin: 0 0 0.2rem; }
+.about__text .approach p { font-size: 1rem; }
 .about__text .link { display: inline-block; margin-top: 1.25rem; }
 .about__photo { grid-column: 9 / 12; margin: clamp(0px, 3.4vw, 48px) 0 0; width: fit-content; }
 .about__photo img { width: min(200px, 100%); }
@@ -277,6 +286,35 @@ h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.022em; }
   .about { grid-template-columns: 1fr; }
   .about > * { grid-column: 1; }
   .about__photo { margin-left: clamp(0px, 8vw, 56px); }
+}
+
+/* primeira consulta: passo a passo */
+.steps { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 22px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px clamp(16px, 2vw, 28px); align-items: start; counter-reset: none; }
+.steps .frame { padding: clamp(18px, 2vw, 26px); }
+.steps__n { display: block; font-family: var(--f-display); font-weight: 500; font-size: 2rem; line-height: 1; color: var(--framboesa); font-variant-numeric: tabular-nums; margin-bottom: 0.7rem; }
+.steps h3 { font-size: 1.25rem; margin-bottom: 0.45rem; }
+.steps p { font-size: 1rem; }
+@media (min-width: 960px) {
+  .steps__2 { margin-top: 28px; }
+  .steps__3 { margin-top: 8px; }
+  .steps__4 { margin-top: 36px; }
+}
+@media (max-width: 959px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 599px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* perguntas frequentes */
+.faq { display: grid; grid-template-columns: repeat(12, 1fr); gap: 44px clamp(16px, 2vw, 28px); align-items: start; padding-top: 22px; }
+.faq__item { grid-column: span 6; }
+.faq__item:nth-child(even) { margin-top: clamp(0px, 2.6vw, 36px); }
+.faq__item:last-child:nth-child(odd) { grid-column: 4 / 10; }
+.faq__item h3 { font-size: 1.1875rem; margin-bottom: 0.5rem; }
+@media (max-width: 959px) {
+  .faq { grid-template-columns: 1fr; }
+  .faq__item, .faq__item:last-child:nth-child(odd) { grid-column: 1; margin-top: 0; }
 }
 
 /* horários e como chegar */

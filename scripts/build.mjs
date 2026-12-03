@@ -1,7 +1,7 @@
 // Gera dist/ a partir de src/. Rode: npm run build
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import {
-  site, hours, treatments, firstVisit, subjects, preferredDays, fmtTime,
+  site, hours, treatments, firstVisit, subjects, preferredDays, fmtTime, doctor, steps, faq,
   addressLine, mapsEmbed, mapsLink, mapsRoute, waLink, waDefault,
 } from '../src/content.mjs';
 
@@ -128,7 +128,34 @@ const treatmentCards = items
   .join('\n        ');
 
 const creditoCro = site.cro ? ` · ${esc(site.cro)}` : '';
-const aboutCro = site.cro ? `<p class="about__cro">${esc(site.cro)}</p>` : '';
+
+const fichaRows = [
+  site.cro && ['Registro', site.cro],
+  doctor.formacao && ['Formação', doctor.formacao],
+  doctor.especializacoes.length && ['Especializações', doctor.especializacoes.join('; ')],
+  doctor.cursos.length && ['Cursos', doctor.cursos.join('; ')],
+  doctor.desde && ['Atende desde', String(doctor.desde)],
+].filter(Boolean);
+const ficha = fichaRows.length
+  ? `<dl class="ficha">\n          ${fichaRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}\n        </dl>`
+  : '';
+const historia = doctor.historia ? `<p class="about__story">${esc(doctor.historia)}</p>` : '';
+const approach = doctor.approach
+  .map((x) => `<li><h4>${esc(x.title)}</h4><p>${esc(hof ? x.text : x.textNoHof || x.text)}</p></li>`)
+  .join('\n          ');
+
+const stepItems = steps
+  .map((x, i) => `<li class="frame steps__${i + 1}"><span class="steps__n" aria-hidden="true">${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`)
+  .join('\n        ');
+
+const faqItems = faq
+  .map((x) => `<article class="frame faq__item"><h3>${esc(x.q)}</h3><p>${esc(x.a)}</p></article>`)
+  .join('\n        ');
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+};
 
 const footer = `<footer class="site-footer">
   <div class="wrap">
@@ -153,7 +180,7 @@ const home = `${head({
   title,
   description,
   path: '/',
-  extraHead: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n`,
+  extraHead: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd)}</script>\n`,
 })}
 <body>
 ${sprite}
@@ -202,6 +229,9 @@ ${header(true)}
       <div class="frame frame--big">
         <p class="statement" data-reveal>${statementWords}</p>
       </div>
+      <ol class="steps">
+        ${stepItems}
+      </ol>
     </div>
   </section>
 
@@ -209,13 +239,30 @@ ${header(true)}
     <div class="wrap about">
       <div class="frame frame--lilac about__text">
         <h2 id="dentista-h">${esc(site.name)}</h2>
-        <p>${esc(site.role)} com consultório na sala 03 da Rua Maria Amália Lopes Azevedo, 250, na Vila Albertina. Tem ${site.rating.score} de nota no Google, com ${site.rating.count} avaliações.</p>
-        ${aboutCro}
-        <a class="link" href="${mapsLink}" target="_blank" rel="noopener">Ver avaliações no Google</a>
+        <p class="about__lead">${esc(hof ? doctor.lead : doctor.leadNoHof)}</p>
+        ${historia}
+        ${ficha}
+        <h3 class="about__sub">Como a Dra. decide o tratamento</h3>
+        <ul class="approach">
+          ${approach}
+        </ul>
+        <a class="link" href="${mapsLink}" target="_blank" rel="noopener">Ver as ${site.rating.count} avaliações no Google, nota ${site.rating.score}</a>
       </div>
       <figure class="frame frame--mat about__photo">
         ${picture('retrato', [200], '200px', `Retrato da ${site.name}, de jaleco rosa, sorrindo.`, 200, 200, 'loading="lazy" decoding="async"')}
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="perguntas-h">Perguntas frequentes</h2>
+        <p>Dúvidas comuns sobre aparelho, clareamento e agendamento.</p>
+      </header>
+      <div class="faq">
+        ${faqItems}
+      </div>
     </div>
   </section>
 
